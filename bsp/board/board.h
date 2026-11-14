@@ -1,0 +1,26 @@
+/* bsp/board/board.h */
+
+#ifndef BOARD_BOARD_H
+#define BOARD_BOARD_H
+
+/* Blue Pill: what depends on the board and its wiring, not on the chip. */
+
+#define CONFIG_HSE_FREQ_HZ 8000000UL  /* 8 MHz crystal */
+#define CONFIG_SYSCLK_HZ   72000000UL /* 72 MHz */
+
+/* AFIO_MAPR remaps: value = field value; a missing line keeps the default pins. */
+/* #define CONFIG_STM32_SPI1_REMAP   1 */ /* NSS PA15, SCK PB3, MISO PB4, MOSI PB5 */
+/* #define CONFIG_STM32_I2C1_REMAP   1 */ /* SCL PB8, SDA PB9 */
+/* #define CONFIG_STM32_USART1_REMAP 1 */ /* TX PB6, RX PB7 */
+/* #define CONFIG_STM32_TIM1_REMAP   1 */ /* BKIN PA6, CH1N PA7, CH2N PB0, CH3N PB1 */
+/* #define CONFIG_STM32_TIM2_REMAP   1 */ /* 1: CH1 PA15 CH2 PB3; 2: CH3 PB10 CH4 PB11; 3: both */
+/* #define CONFIG_STM32_TIM3_REMAP   2 */ /* CH1 PB4, CH2 PB5 */
+/* #define CONFIG_STM32_CAN_REMAP    2 */ /* RX PB8, TX PB9 */
+/* #define CONFIG_STM32_SWJ_CFG      2 */ /* 0 JTAG+SWD, 1 without NJTRST, 2 SWD only (default) */
+
+/* PC13, active low; starts off. Pass it to the chip/gpio.h functions. */
+#define BOARD_LED                                                                      \
+    (GPIO_CFG_OUTPUT | GPIO_CFG_CNF_OUTPP | GPIO_CFG_MODE_2MHZ | GPIO_CFG_OUTPUT_SET | \
+     GPIO_CFG_PORTC | GPIO_CFG_PIN13)
+
+#endif /* BOARD_BOARD_H */

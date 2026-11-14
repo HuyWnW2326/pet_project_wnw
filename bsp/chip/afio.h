@@ -1,0 +1,70 @@
+/* bsp/chip/afio.h */
+
+#ifndef CHIP_AFIO_H
+#define CHIP_AFIO_H
+
+#include <stdint.h>
+
+#include "board/board.h"
+#include "chip/hardware/afio_regs.h"
+
+/* Effective AFIO_MAPR field values: board.h value or default. chip/pinmap.h uses the same
+ * values. */
+
+#ifdef CONFIG_STM32_SPI1_REMAP
+#define AFIO_SPI1_REMAP CONFIG_STM32_SPI1_REMAP
+#else
+#define AFIO_SPI1_REMAP 0
+#endif
+
+#ifdef CONFIG_STM32_I2C1_REMAP
+#define AFIO_I2C1_REMAP CONFIG_STM32_I2C1_REMAP
+#else
+#define AFIO_I2C1_REMAP 0
+#endif
+
+#ifdef CONFIG_STM32_USART1_REMAP
+#define AFIO_USART1_REMAP CONFIG_STM32_USART1_REMAP
+#else
+#define AFIO_USART1_REMAP 0
+#endif
+
+#ifdef CONFIG_STM32_TIM1_REMAP
+#define AFIO_TIM1_REMAP CONFIG_STM32_TIM1_REMAP
+#else
+#define AFIO_TIM1_REMAP 0
+#endif
+
+#ifdef CONFIG_STM32_TIM2_REMAP
+#define AFIO_TIM2_REMAP CONFIG_STM32_TIM2_REMAP
+#else
+#define AFIO_TIM2_REMAP 0
+#endif
+
+#ifdef CONFIG_STM32_TIM3_REMAP
+#define AFIO_TIM3_REMAP CONFIG_STM32_TIM3_REMAP
+#else
+#define AFIO_TIM3_REMAP 0
+#endif
+
+#ifdef CONFIG_STM32_CAN_REMAP
+#define AFIO_CAN_REMAP CONFIG_STM32_CAN_REMAP
+#else
+#define AFIO_CAN_REMAP 0
+#endif
+
+#ifdef CONFIG_STM32_SWJ_CFG
+#define AFIO_SWJ_CFG CONFIG_STM32_SWJ_CFG
+#else
+#define AFIO_SWJ_CFG 2 /* SWD only */
+#endif
+
+/* Enable the AFIO clock and write AFIO_MAPR once from the values above. Call from main() right
+ * after clock_init(), before any gpio_config(). */
+void afio_init(void);
+
+/* Source port of EXTI line 0..15: AFIO_EXTICR1_EXTI_PA..PC. Call at initialisation. */
+void afio_set_exti(uint32_t line, uint32_t exti);
+uint32_t afio_get_exti(uint32_t line);
+
+#endif /* CHIP_AFIO_H */
