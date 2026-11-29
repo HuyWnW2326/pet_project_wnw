@@ -19,7 +19,11 @@ SRCS += $(addprefix bsp/chip/src/, \
           flash.c \
           gpio.c \
           afio.c \
-          exti.c)
+          exti.c \
+          usart.c \
+          tim.c \
+          i2c.c \
+          dma.c)
 
 LDSCRIPT := bsp/chip/ld/stm32f103c8.ld
 
