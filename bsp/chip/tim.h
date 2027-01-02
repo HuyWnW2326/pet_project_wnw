@@ -120,6 +120,12 @@ uint32_t tim_get_cnt(tim_id_t id);
 void tim_set_cnt(tim_id_t id, uint32_t cnt);
 uint32_t tim_get_dir(tim_id_t id); /* TIM_CR1_DIR_*; set by hardware in the encoder modes */
 
+/* Change the period of the cycle in progress even with ARPE set (RM0008: with ARPE = 0 a write to
+ * ARR goes straight to the active register). arr must still be ahead of the counter when it lands,
+ * or the counter runs on to 0xFFFF. Rewrites CR1: call with interrupts masked if anything else
+ * touches the instance. */
+void tim_set_arr_now(tim_id_t id, uint32_t arr);
+
 /* Callback and DIER bit. Call at initialisation or from one context only. */
 int tim_attach(tim_id_t id, tim_evt_t evt, tim_cb_t cb, void *arg); /* -ERR_BUSY if attached */
 void tim_detach(tim_id_t id, tim_evt_t evt);

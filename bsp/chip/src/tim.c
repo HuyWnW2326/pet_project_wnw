@@ -365,6 +365,19 @@ void tim_set_arr(tim_id_t id, uint32_t arr)
     reg_write32(&tim_get_regs(id)->ARR, arr);
 }
 
+void tim_set_arr_now(tim_id_t id, uint32_t arr)
+{
+    tim_regs_t *regs = tim_get_regs(id);
+    bool arpe        = (reg_read32(&regs->CR1) & TIM_CR1_ARPE_MSK) != 0U;
+
+    reg_clear_bits32(&regs->CR1, TIM_CR1_ARPE_MSK);
+    reg_write32(&regs->ARR, arr);
+    if (arpe)
+    {
+        reg_set_bits32(&regs->CR1, TIM_CR1_ARPE_MSK);
+    }
+}
+
 void tim_set_ccr(tim_id_t id, tim_ch_t ch, uint32_t ccr)
 {
     reg_write32(tim_get_ccr_reg(tim_get_regs(id), tim_get_ch(ch)), ccr);
