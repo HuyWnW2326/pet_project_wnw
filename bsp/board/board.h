@@ -23,4 +23,37 @@
     (GPIO_CFG_OUTPUT | GPIO_CFG_CNF_OUTPP | GPIO_CFG_MODE_2MHZ | GPIO_CFG_OUTPUT_SET | \
      GPIO_CFG_PORTC | GPIO_CFG_PIN13)
 
+/* Balancing robot PCB v3: two A4988 drivers. STEP1 is TIM2_CH1 (PA0) and STEP2 is TIM3_CH1 (PA6),
+ * both configured by tim_oc_config(). */
+
+/* Common enable, active low; starts off. The PCB pulls it low, so the motors are powered from
+ * reset until this pin is configured: do it first. */
+#define BOARD_MOTOR_EN                                                                 \
+    (GPIO_CFG_OUTPUT | GPIO_CFG_CNF_OUTPP | GPIO_CFG_MODE_2MHZ | GPIO_CFG_OUTPUT_SET | \
+     GPIO_CFG_PORTA | GPIO_CFG_PIN7)
+
+/* Common A4988 RESET, active low; starts released. */
+#define BOARD_MOTOR_RST                                                                \
+    (GPIO_CFG_OUTPUT | GPIO_CFG_CNF_OUTPP | GPIO_CFG_MODE_2MHZ | GPIO_CFG_OUTPUT_SET | \
+     GPIO_CFG_PORTA | GPIO_CFG_PIN5)
+
+/* Direction: 1 left, 2 right. */
+#define BOARD_MOTOR_DIR1                                                                 \
+    (GPIO_CFG_OUTPUT | GPIO_CFG_CNF_OUTPP | GPIO_CFG_MODE_2MHZ | GPIO_CFG_OUTPUT_CLEAR | \
+     GPIO_CFG_PORTA | GPIO_CFG_PIN1)
+#define BOARD_MOTOR_DIR2                                                                 \
+    (GPIO_CFG_OUTPUT | GPIO_CFG_CNF_OUTPP | GPIO_CFG_MODE_2MHZ | GPIO_CFG_OUTPUT_CLEAR | \
+     GPIO_CFG_PORTB | GPIO_CFG_PIN1)
+
+/* Microstep select of both drivers; MS1 = 1, MS2 = 1, MS3 = 0 gives 1/8 step. */
+#define BOARD_MOTOR_MS1                                                                \
+    (GPIO_CFG_OUTPUT | GPIO_CFG_CNF_OUTPP | GPIO_CFG_MODE_2MHZ | GPIO_CFG_OUTPUT_SET | \
+     GPIO_CFG_PORTB | GPIO_CFG_PIN13)
+#define BOARD_MOTOR_MS2                                                                \
+    (GPIO_CFG_OUTPUT | GPIO_CFG_CNF_OUTPP | GPIO_CFG_MODE_2MHZ | GPIO_CFG_OUTPUT_SET | \
+     GPIO_CFG_PORTB | GPIO_CFG_PIN14)
+#define BOARD_MOTOR_MS3                                                                  \
+    (GPIO_CFG_OUTPUT | GPIO_CFG_CNF_OUTPP | GPIO_CFG_MODE_2MHZ | GPIO_CFG_OUTPUT_CLEAR | \
+     GPIO_CFG_PORTB | GPIO_CFG_PIN12)
+
 #endif /* BOARD_BOARD_H */
