@@ -15,7 +15,7 @@ ST_FLASH ?= st-flash
 
 BUILD_DIR = build
 
-APP ?= blinky
+APP ?= balance
 
 # ---------------------------------------------------------------------------
 # Flags
