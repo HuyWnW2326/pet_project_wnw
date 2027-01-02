@@ -35,7 +35,7 @@ ASFLAGS = $(ARCH_FLAGS) -g3 -MMD -MP
 
 LDFLAGS  = $(ARCH_FLAGS) -nostdlib -T $(LDSCRIPT)
 LDFLAGS += -Wl,--gc-sections -Wl,--print-memory-usage
-LDLIBS   = -lgcc
+LDLIBS   = -lm -lgcc
 
 # ---------------------------------------------------------------------------
 # Sources
