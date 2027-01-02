@@ -9,4 +9,5 @@ SRCS += $(addprefix app/balance/, \
           attitude.c \
           balance.c \
           lpf.c \
+          telemetry.c \
           util.c)

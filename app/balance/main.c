@@ -13,6 +13,7 @@
 #include "chip/gpio.h"
 #include "chip/irq.h"
 #include "os/irq.h"
+#include "telemetry.h"
 
 /* One level below the highest the OS allows, which os_irq_init() gives to TIM2 and TIM3: a step
  * must be counted and the next one loaded before the period ends. */
@@ -24,6 +25,8 @@ static void irq_set_priorities(void)
     nvic_set_priority(IRQ_I2C1_EV, IRQ_PRIO_LOW);
     nvic_set_priority(IRQ_I2C1_ER, IRQ_PRIO_LOW);
     nvic_set_priority(IRQ_DMA1_CHANNEL7, IRQ_PRIO_LOW); /* I2C1 RX */
+    nvic_set_priority(IRQ_USART1, IRQ_PRIO_LOW);
+    nvic_set_priority(IRQ_DMA1_CHANNEL4, IRQ_PRIO_LOW); /* USART1 TX */
 }
 
 int main(void)
@@ -47,6 +50,7 @@ int main(void)
 
     OSInit();
     app_init();
+    telemetry_init();
     OSStart(); /* does not return */
 
     for (;;)

@@ -57,4 +57,9 @@
 #define START_GYRO_MAX   15.0f /* [deg/s] the robot must be still to start */
 #define RESTART_DELAY_MS 1000U /* after a fall */
 
+/* Telemetry: HC-05 on USART1. A line is about 50 bytes, and 9600 baud carries 960 bytes/s; after
+ * AT+UART=115200,0,0 on the module use 115200 and 50 Hz. */
+#define TELEMETRY_BAUD 9600U
+#define TELEMETRY_HZ   10U
+
 #endif /* BALANCE_CONFIG_H */

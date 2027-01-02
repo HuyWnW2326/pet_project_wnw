@@ -31,13 +31,6 @@
 /* A sample takes about 0.4 ms at 400 kHz; 2 ticks is the shortest timeout that is surely longer. */
 #define IMU_TIMEOUT_TICKS 2U
 
-typedef enum
-{
-    APP_STATE_WAIT_UPRIGHT, /* until the robot is held upright and still */
-    APP_STATE_BALANCING,
-    APP_STATE_FALLEN
-} app_state_t;
-
 static OS_STK g_control_stk[CONTROL_TASK_STK_WORDS];
 static OS_EVENT *g_control_sem; /* posted every control period */
 static OS_EVENT *g_imu_sem;     /* posted when a sample transfer ends */
@@ -317,6 +310,7 @@ static void app_control_task(void *arg)
     app_motors_init();
     balance_init(&g_balance);
     app_imu_wait();
+    g_state = APP_STATE_WAIT_UPRIGHT;
     app_control_start();
 
     for (;;)
@@ -330,6 +324,31 @@ static void app_control_task(void *arg)
             app_step();
         }
     }
+}
+
+void app_get_status(app_status_t *status)
+{
+    /* Only the control task writes these, so keeping it from running is enough; interrupts, and
+     * the step pulses with them, go on. */
+    OSSchedLock();
+
+    bool measured  = g_state != APP_STATE_IMU_SETUP;
+    bool balancing = g_state == APP_STATE_BALANCING;
+
+    status->state      = g_state;
+    status->imu_errors = g_imu_errors;
+
+    /* From the filter: g_balance is updated only while balancing. */
+    status->pitch      = measured ? (PITCH_SIGN * (g_attitude.angle + PITCH_OFFSET)) : 0.0f;
+    status->pitch_rate = measured ? (PITCH_SIGN * g_attitude.gy * UTIL_DEG2RAD) : 0.0f;
+
+    status->pitch_sp    = balancing ? g_balance.pitch_sp : 0.0f;
+    status->vel         = balancing ? g_balance.vel : 0.0f;
+    status->vel_sp      = balancing ? g_balance.vel_sp : 0.0f;
+    status->pos         = balancing ? g_balance.pos : 0.0f;
+    status->wheel_speed = balancing ? g_balance.wheel_speed : 0.0f;
+
+    OSSchedUnlock();
 }
 
 void app_init(void)
